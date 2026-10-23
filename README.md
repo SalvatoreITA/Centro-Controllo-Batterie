@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="brand/icon.png" width="120" alt="Centro Controllo Batterie">
-</p>
-
 <h1 align="center">🔋 Centro Controllo Batterie</h1>
 
 <p align="center">
