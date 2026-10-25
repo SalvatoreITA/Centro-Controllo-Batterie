@@ -7,7 +7,7 @@
 [![version](https://img.shields.io/badge/version-v3.0.0-blue.svg)]()
 [![maintainer](https://img.shields.io/badge/maintainer-Salvatore_Lentini_--_DomHouse.it-green.svg)](https://www.domhouse.it)
 
-## 📖 Cos'è
+## 📖 Descrizione
 
 **Centro Controllo Batterie** tiene d'occhio i sensori di batteria dei tuoi
 dispositivi (sensori Zigbee, telecomandi, serrature, valvole…) e ti **avvisa
