@@ -1,7 +1,7 @@
 # Centro Controllo Batterie Home Assistant (Custom Component)
 
-[![it](https://img.shields.io/badge/lang-it-green.svg)](https://github.com/SalvatoreITA/Centro-Controllo-Elettrodomestici/blob/main/README_it.md)
-[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/SalvatoreITA/Centro-Controllo-Elettrodomestici/blob/main/README.md)
+[![it](https://img.shields.io/badge/lang-it-green.svg)](https://github.com/SalvatoreITA/Centro-Controllo-Batterie//blob/main/README_it.md)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/SalvatoreITA/Centro-Controllo-Batterie//blob/main/README.md)
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![version](https://img.shields.io/badge/version-v3.0.0-blue.svg)]()
@@ -50,7 +50,7 @@ una riga di YAML.
 ### Opzione B — Manuale
 
 1. Copia la cartella `custom_components/centro_controllo_batterie/` dentro `config/custom_components/`.
-2. *(Per le notifiche)* copia il blueprint `blueprints/centro_controllo_batterie.yaml` in `config/blueprints/automation/`.
+2. *(Per le notifiche)* copia il blueprint `blueprints/dh_centro_controllo_batterie.yaml` in `config/blueprints/automation/`.
 3. Riavvia Home Assistant.
 
 ## ⚙️ Configurazione
