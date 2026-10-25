@@ -47,8 +47,6 @@ una riga di YAML.
 2. Incolla `https://github.com/SalvatoreITA/ha-centro-controllo-batterie`, categoria **Integration**, poi **Aggiungi**.
 3. Cerca **Centro Controllo Batterie**, installalo e **riavvia** Home Assistant.
 
-[![Apri in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=SalvatoreITA&repository=ha-centro-controllo-batterie&category=integration)
-
 ### Opzione B — Manuale
 
 1. Copia la cartella `custom_components/centro_controllo_batterie/` dentro `config/custom_components/`.
@@ -106,16 +104,31 @@ Gli `entity_id` dipendono dal **Nome** del dispositivo (qui l'esempio con "Centr
 
 ---
 
-## 🔔 Notifiche (blueprint)
+## 🎉 Notifiche (blueprint)
 
 La **logica** (quali canali sono attivi e la fascia oraria) è dentro
 l'integrazione: quando l'elenco delle batterie scariche cambia, viene lanciato
 un **evento** già con i flag calcolati. Il blueprint ascolta solo quell'evento,
 quindi ti chiede **soltanto i dispositivi di destinazione**.
 
-### 1. Importa il blueprint
+### Metodo 1 · Un clic
 
-[![Importa blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FSalvatoreITA%2Fha-centro-controllo-batterie%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fdomhouse%2Fcentro_controllo_batterie.yaml)
+DA INSERIRE LINK BLUEPRINT
+
+Richiede che tu abbia [My Home Assistant](https://my.home-assistant.io/) configurato sulla tua istanza.
+
+[![Apri la tua istanza Home Assistant e importa questo blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=nnn
+)
+
+### Metodo 2 · Manuale (funziona sempre)
+
+1. In Home Assistant vai su **Impostazioni → Automazioni e scene → Blueprint**
+2. In basso a destra, **Importa blueprint**
+3. Incolla questo URL e conferma:
+
+```
+https:// ANCHE QUI 
+```
 
 ### 2. Crea l'automazione e compila solo le destinazioni
 
@@ -135,8 +148,6 @@ Lascia **vuoti i canali che non usi**.
 - **Google / Alexa**: inviano solo se il rispettivo switch è ON **e** si è dentro la fascia oraria.
 - **Push**: invia se lo switch Push è ON, **ignora** la fascia oraria (come nel package originale).
 
----
-
 ## 🛠️ Evento (per automazioni personalizzate)
 
 Se vuoi scriverti un'automazione tua invece del blueprint, ascolta questo evento:
@@ -155,32 +166,12 @@ alexa: false               # switch Alexa OFF oppure fuori fascia
 push: true                 # switch Push ON (la fascia non conta)
 ```
 
----
-
 ## 🖥️ Card Lovelace
 
 Per una visualizzazione completa usa la card ufficiale:
 **[DomHouse Battery Card](https://github.com/SalvatoreITA/domhouse-battery-card)** —
 si auto-configura scegliendo il dispositivo, mostra tutte le batterie con barre
 colorate, la soglia (slider), gli interruttori notifiche e la finestra oraria.
-
-In alternativa puoi mettere le entità in una semplice card `entities`:
-
-```yaml
-type: entities
-title: Centro Controllo Batterie
-entities:
-  - sensor.centro_controllo_batterie_batterie_scariche
-  - binary_sensor.centro_controllo_batterie_problema_batterie
-  - number.centro_controllo_batterie_soglia_alert_batteria
-  - time.centro_controllo_batterie_orario_inizio_notifiche
-  - time.centro_controllo_batterie_orario_fine_notifiche
-  - switch.centro_controllo_batterie_notifica_google
-  - switch.centro_controllo_batterie_notifica_alexa
-  - switch.centro_controllo_batterie_notifica_push
-```
-
----
 
 ## ❓ FAQ
 
@@ -220,8 +211,6 @@ direttamente l'evento `centro_controllo_batterie_scariche`.
 No: vengono salvati e ripristinati automaticamente dall'integrazione.
 </details>
 
----
-
 ## 🔁 Migrazione dal package YAML
 
 1. Installa l'integrazione e seleziona gli stessi sensori batteria.
@@ -238,26 +227,12 @@ No: vengono salvati e ripristinati automaticamente dall'integrazione.
 | `input_boolean.notify_google/alexa/push_batterie` | `switch.…_notifica_google/alexa/push` |
 | automazione + `notify` group | evento `centro_controllo_batterie_scariche` + blueprint |
 
----
+## ☕ Supporta il Progetto
 
-## 🐞 Problemi
+Ogni piccolo supporto fa un'enorme differenza: mi aiuta a mantenere vivo l'entusiasmo e mi stimola a creare e condividere nuove soluzioni per la community. Grazie di cuore per il tuo aiuto! 🚀
 
-Se qualcosa non carica o le notifiche non partono:
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/salvatore_dh)
 
-1. **Impostazioni → Sistema → Log**: cerca righe con `centro_controllo_batterie`.
-2. **Strumenti per sviluppatori → Eventi**: ascolta `centro_controllo_batterie_scariche` e fai scendere una batteria sotto soglia per vedere i flag.
-3. Apri una [Issue](https://github.com/SalvatoreITA/ha-centro-controllo-batterie/issues) allegando il log.
+## ❤️ Crediti
+Sviluppato da [Salvatore Lentini - DomHouse.it](https://www.domhouse.it)
 
----
-
-## 🤝 Contribuire
-
-Richieste di funzionalità e segnalazioni bug nelle
-[Issues](https://github.com/SalvatoreITA/ha-centro-controllo-batterie/issues).
-Le PR sono benvenute.
-
-## 📄 Licenza
-
-Rilasciato sotto licenza **MIT** — vedi [LICENSE](LICENSE).
-
-<p align="center"><sub>Progetto <b>DomHouse.it</b> · Salvatore Lentini</sub></p>
