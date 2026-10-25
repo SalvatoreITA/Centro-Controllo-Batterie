@@ -166,10 +166,10 @@ alexa: false               # switch Alexa OFF oppure fuori fascia
 push: true                 # switch Push ON (la fascia non conta)
 ```
 
-## 🖥️ Card Lovelace
+## 🎨 Card Lovelace
 
 Per una visualizzazione completa usa la card ufficiale:
-**[DomHouse Battery Card](https://github.com/SalvatoreITA/domhouse-battery-card)** —
+**[Centro Controllo Batterie Card](https://github.com/SalvatoreITA/Centro-Controllo-Batterie-Card)** —
 si auto-configura scegliendo il dispositivo, mostra tutte le batterie con barre
 colorate, la soglia (slider), gli interruttori notifiche e la finestra oraria.
 
