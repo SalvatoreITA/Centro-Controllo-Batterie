@@ -1,18 +1,11 @@
-<h1 align="center">🔋 Centro Controllo Batterie</h1>
+# Centro Controllo Batterie Home Assistant (Custom Component)
 
-<p align="center">
-  <b>Custom component per Home Assistant — monitoraggio batterie con avvisi vocali e push</b><br>
-  <sub>by <a href="https://www.domhouse.it">DomHouse.it</a></sub>
-</p>
+[![it](https://img.shields.io/badge/lang-it-green.svg)](https://github.com/SalvatoreITA/Centro-Controllo-Elettrodomestici/blob/main/README_it.md)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/SalvatoreITA/Centro-Controllo-Elettrodomestici/blob/main/README.md)
 
-<p align="center">
-  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
-  <img src="https://img.shields.io/badge/version-1.3.3-blue.svg" alt="Versione">
-  <img src="https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg" alt="HA 2024.11+">
-  <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT">
-</p>
-
----
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![version](https://img.shields.io/badge/version-v3.0.0-blue.svg)]()
+[![maintainer](https://img.shields.io/badge/maintainer-Salvatore_Lentini_--_DomHouse.it-green.svg)](https://www.domhouse.it)
 
 ## 📖 Cos'è
 
