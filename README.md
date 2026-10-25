@@ -18,7 +18,7 @@ quando una o più scendono sotto una soglia** che decidi tu — via **voce**
 installabile da HACS, **configurabile al 100% dall'interfaccia** e senza scrivere
 una riga di YAML.
 
-> 💡 Si abbina alla card Lovelace **[DomHouse Battery Card](https://github.com/SalvatoreITA/domhouse-battery-card)**,
+> 💡 Si abbina alla card Lovelace **[Centro Controllo Batterie Card](https://github.com/SalvatoreITA/Centro-Controllo-Batterie-Card)**,
 > che si auto-configura dal dispositivo e mostra tutte le batterie a colpo d'occhio.
 
 ---
@@ -33,15 +33,11 @@ una riga di YAML.
 - 🏷️ Usa il **Nome** che hai dato all'entità (non il nome col prefisso di stanza/device).
 - 🧪 **Nessun cloud**: tutto in locale.
 
----
-
 ## ✅ Requisiti
 
 - Home Assistant **2024.11** o successivo.
 - Uno o più sensori con la percentuale di batteria (stato numerico 0–100).
 - *(Opzionali, per le notifiche)*: Google con TTS, [Alexa Media Player](https://github.com/alandtse/alexa_media_player), app Home Assistant per il push.
-
----
 
 ## 📦 Installazione
 
@@ -56,16 +52,12 @@ una riga di YAML.
 ### Opzione B — Manuale
 
 1. Copia la cartella `custom_components/centro_controllo_batterie/` dentro `config/custom_components/`.
-2. *(Per le notifiche)* copia il blueprint `blueprints/automation/domhouse/centro_controllo_batterie.yaml` in `config/blueprints/automation/`.
+2. *(Per le notifiche)* copia il blueprint `blueprints/centro_controllo_batterie.yaml` in `config/blueprints/automation/`.
 3. Riavvia Home Assistant.
-
----
 
 ## ⚙️ Configurazione
 
 **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → "Centro Controllo Batterie"**
-
-[![Aggiungi integrazione](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=centro_controllo_batterie)
 
 Ti vengono chiesti solo due campi:
 
@@ -81,7 +73,6 @@ pagina del dispositivo.
 Per cambiare in seguito la **lista dei sensori** usa **Configura** sull'integrazione.
 Puoi aggiungere l'integrazione **più volte** (una istanza per gruppo di batterie).
 
----
 
 ## 🧩 Entità create
 
