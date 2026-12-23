@@ -4,7 +4,7 @@ blueprint:
     Invia notifiche vocali (Google TTS / Alexa) e push quando una o più
     batterie scendono sotto la soglia.
 
-    ⚙️ **Versione**: 3.0.0
+    ⚙️ **Versione**: 1.0.0
 
     👨‍💻 **Sviluppatore**: Salvatore Lentini
 
