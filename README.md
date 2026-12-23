@@ -104,21 +104,14 @@ Gli `entity_id` dipendono dal **Nome** del dispositivo (qui l'esempio con "Centr
 
 ---
 
-## 🎉 Notifiche (blueprint)
-
-La **logica** (quali canali sono attivi e la fascia oraria) è dentro
-l'integrazione: quando l'elenco delle batterie scariche cambia, viene lanciato
-un **evento** già con i flag calcolati. Il blueprint ascolta solo quell'evento,
-quindi ti chiede **soltanto i dispositivi di destinazione**.
+## 🎉 Blueprint
+Invia una notifica (push, Google, Alexa o HA) con durata, consumi ed energia pulita quando un elettrodomestico del Centro Controllo Elettodomestici termina il ciclo. ( Ne Basta uno per tutti gli Elettrodomestici )
 
 ### Metodo 1 · Un clic
 
-DA INSERIRE LINK BLUEPRINT
-
 Richiede che tu abbia [My Home Assistant](https://my.home-assistant.io/) configurato sulla tua istanza.
 
-[![Apri la tua istanza Home Assistant e importa questo blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=nnn
-)
+[![Apri la tua istanza Home Assistant e importa questo blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https://raw.githubusercontent.com/SalvatoreITA/Centro-Controllo-Batterie/refs/heads/main/blueprints/dh_centro_controllo_batterie.yaml)
 
 ### Metodo 2 · Manuale (funziona sempre)
 
@@ -127,7 +120,7 @@ Richiede che tu abbia [My Home Assistant](https://my.home-assistant.io/) configu
 3. Incolla questo URL e conferma:
 
 ```
-https:// ANCHE QUI 
+https://raw.githubusercontent.com/SalvatoreITA/Centro-Controllo-Batterie/refs/heads/main/blueprints/dh_centro_controllo_batterie.yaml
 ```
 
 ### 2. Crea l'automazione e compila solo le destinazioni
