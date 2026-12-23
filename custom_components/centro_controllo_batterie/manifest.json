@@ -1,0 +1,12 @@
+{
+  "domain": "centro_controllo_batterie",
+  "name": "Centro Controllo Batterie",
+  "codeowners": ["@SalvatoreITA"],
+  "config_flow": true,
+  "documentation": "https://github.com/SalvatoreITA/Centro-Controllo-Batterie",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/SalvatoreITA/Centro-Controllo-Batterie/issues",
+  "requirements": [],
+  "version": "3.0.2"
+}
