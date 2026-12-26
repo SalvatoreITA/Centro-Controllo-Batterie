@@ -105,7 +105,7 @@ Gli `entity_id` dipendono dal **Nome** del dispositivo (qui l'esempio con "Centr
 ---
 
 ## 🎉 Blueprint
-Invia una notifica (push, Google, Alexa o HA) con durata, consumi ed energia pulita quando un elettrodomestico del Centro Controllo Elettodomestici termina il ciclo. ( Ne Basta uno per tutti gli Elettrodomestici )
+Invia una notifica (push, Google, Alexa o HA)
 
 ### Metodo 1 · Un clic
 
