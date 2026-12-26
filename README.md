@@ -44,7 +44,7 @@ una riga di YAML.
 ### Opzione A — HACS (consigliata)
 
 1. In HACS apri il menu **⋮ → Repository personalizzate**.
-2. Incolla `https://github.com/SalvatoreITA/ha-centro-controllo-batterie`, categoria **Integration**, poi **Aggiungi**.
+2. Incolla `https://github.com/SalvatoreITA/centro-controllo-batterie`, categoria **Integration**, poi **Aggiungi**.
 3. Cerca **Centro Controllo Batterie**, installalo e **riavvia** Home Assistant.
 
 ### Opzione B — Manuale
