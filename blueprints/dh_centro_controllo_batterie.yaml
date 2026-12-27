@@ -1,0 +1,167 @@
+blueprint:
+  name: Centro Controllo Batterie - Notifiche (DomHouse.it)
+  description: >
+    Invia notifiche vocali (Google TTS / Alexa) e push quando una o più
+    batterie scendono sotto la soglia.
+
+    ⚙️ **Versione**: 1.0.1
+
+    👨‍💻 **Sviluppatore**: Salvatore Lentini
+
+    🌐 **Sito Web**: [www.domhouse.it](https://domhouse.it/centro-controllo-batterie-in-home-assistant/)
+  domain: automation
+  author: DomHouse.it
+  homeassistant:
+    min_version: "2024.11.0"
+  input:
+    gruppo_google:
+      name: Google (TTS)
+      icon: mdi:google-assistant
+      input:
+        media_google:
+          name: Media player Google
+          description: Dispositivi su cui annunciare. Lascia vuoto per non usare Google.
+          default: []
+          selector:
+            entity:
+              domain: media_player
+              multiple: true
+        servizio_tts:
+          name: Servizio TTS
+          description: Servizio text-to-speech da usare (es. tts.google_translate_say, tts.cloud_say).
+          default: tts.google_translate_say
+          selector:
+            text:
+    gruppo_alexa:
+      name: Alexa
+      icon: mdi:microphone
+      input:
+        media_alexa:
+          name: Media player Alexa
+          description: Richiede Alexa Media Player. Lascia vuoto per non usare Alexa.
+          default: []
+          selector:
+            entity:
+              domain: media_player
+              multiple: true
+    gruppo_push:
+      name: Push
+      icon: mdi:cellphone-message
+      input:
+        dispositivi_push:
+          name: Dispositivi notifica push (App Home Assistant)
+          description: >
+            Scegli dal menu a tendina i telefoni/tablet con l'app Home Assistant
+            (anche più di uno). Lascia vuoto per non usare il push.
+          default: []
+          selector:
+            device:
+              multiple: true
+              filter:
+                - integration: mobile_app
+        altri_servizi_push:
+          name: Altri servizi notifica push (Opzionale / Avanzato)
+          description: >
+            Altri servizi notify, es. notify.telegram o un gruppo. Scrivi il nome
+            e premi Invio; va bene anche senza "notify.".
+            Controlla che il servizio esista: un nome sbagliato blocca quelli
+            scritti dopo.
+          default: []
+          selector:
+            select:
+              multiple: true
+              custom_value: true
+              options: []
+    gruppo_messaggi:
+      name: Messaggi
+      icon: mdi:message-text
+      collapsed: true
+      input:
+        testo_vocale:
+          name: Testo vocale (Google/Alexa)
+          default: "Batterie in esaurimento."
+          selector:
+            text:
+        titolo_push:
+          name: Titolo push
+          default: "⚠️ Stato Batterie Critico ⚠️"
+          selector:
+            text:
+        testo_push:
+          name: Testo push
+          default: "🔋 Batterie in Esaurimento:"
+          selector:
+            text:
+
+mode: queued
+max_exceeded: silent
+
+variables:
+  media_google: !input media_google
+  media_alexa: !input media_alexa
+  servizio_tts: !input servizio_tts
+  dispositivi_push: !input dispositivi_push
+  altri_servizi_push: !input altri_servizi_push
+  # Unisce telefoni (menu a tendina) e altri servizi, senza doppioni
+  servizi_push: >-
+    {% set ns = namespace(lista=[]) %}
+    {% for d in dispositivi_push %}
+      {% set nome = device_attr(d, 'name') %}
+      {% if nome %}
+        {% set ns.lista = ns.lista + ['notify.mobile_app_' ~ (nome | slugify)] %}
+      {% endif %}
+    {% endfor %}
+    {% for s in altri_servizi_push %}
+      {% set nome = s | string | trim | lower | regex_replace('^notify[.]', '') %}
+      {% if nome %}
+        {% set ns.lista = ns.lista + ['notify.' ~ nome] %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.lista | unique | list }}
+  testo_vocale: !input testo_vocale
+  titolo_push: !input titolo_push
+  testo_push: !input testo_push
+  batterie: "{{ trigger.event.data.message }}"
+
+triggers:
+  - trigger: event
+    event_type: centro_controllo_batterie_scariche
+
+actions:
+  - parallel:
+      # --- Google TTS (il flag include già switch + fascia oraria) ---
+      - if:
+          - condition: template
+            value_template: "{{ trigger.event.data.google and (media_google | count > 0) }}"
+        then:
+          - action: "{{ servizio_tts }}"
+            continue_on_error: true
+            data:
+              entity_id: !input media_google
+              message: "{{ testo_vocale }} {{ batterie }}"
+      # --- Alexa ---
+      - if:
+          - condition: template
+            value_template: "{{ trigger.event.data.alexa and (media_alexa | count > 0) }}"
+        then:
+          - action: notify.alexa_media
+            continue_on_error: true
+            data:
+              target: !input media_alexa
+              data:
+                type: announce
+                method: spoken
+              message: "{{ testo_vocale }} {{ batterie }}"
+      # --- Push (il flag include già lo switch; nessuna finestra oraria) ---
+      - if:
+          - condition: template
+            value_template: "{{ trigger.event.data.push and (servizi_push | count > 0) }}"
+        then:
+          - repeat:
+              for_each: "{{ servizi_push }}"
+              sequence:
+                - action: "{{ repeat.item }}"
+                  continue_on_error: true
+                  data:
+                    title: "{{ titolo_push }}"
+                    message: "{{ testo_push }} {{ batterie }}"
