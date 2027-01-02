@@ -66,6 +66,7 @@ blueprint:
             e premi Invio; va bene anche senza "notify.".
             Controlla che il servizio esista: un nome sbagliato blocca quelli
             scritti dopo.
+            Per Telegram serve [Telegram Custom Notify](https://github.com/SalvatoreITA/Telegram-Custom).
           default: []
           selector:
             select:
