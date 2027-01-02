@@ -5,7 +5,7 @@ from __future__ import annotations
 from homeassistant.const import Platform
 
 DOMAIN = "centro_controllo_batterie"
-VERSION = "1.3.3"
+VERSION = "3.0.3"
 MANUFACTURER = "DomHouse.it"
 MODEL = "Centro Controllo Batterie"
 
